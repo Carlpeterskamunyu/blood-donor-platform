@@ -1,0 +1,26 @@
+{
+  "short_name": "LifeFlow",
+  "name": "LifeFlow - Save Lives Through Blood Donation",
+  "description": "Connect with blood donors, track your donations, earn badges, and save lives in your community.",
+  "icons": [
+    {
+      "src": "10475974.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "10475974.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "scope": "/",
+  "theme_color": "#c0392b",
+  "background_color": "#1a252f",
+  "orientation": "portrait-primary",
+  "categories": ["medical", "health"]
+}

@@ -1,0 +1,827 @@
+/* Blood Education — animated type explorer */
+
+.blood-edu {
+  --blood-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scroll reveal */
+.blood-edu-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s var(--blood-ease), transform 0.6s var(--blood-ease);
+}
+
+.blood-edu-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero */
+.blood-edu-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.blood-edu-hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(0, 0, 0, 0.08) 0%, transparent 40%);
+  pointer-events: none;
+  animation: blood-hero-shimmer 8s ease-in-out infinite alternate;
+}
+
+@keyframes blood-hero-shimmer {
+  from { opacity: 0.6; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.03); }
+}
+
+.blood-edu-hero-title {
+  animation: blood-fade-up 0.55s ease backwards;
+}
+
+.blood-edu-hero-sub {
+  animation: blood-fade-up 0.55s ease 0.08s backwards;
+}
+
+@keyframes blood-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.blood-edu-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.blood-edu-stat-pill {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+  animation: blood-fade-up 0.5s ease backwards;
+  animation-delay: var(--blood-stat-delay, 0s);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.blood-edu-stat-pill:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.blood-edu-stat-pill strong {
+  display: block;
+  font-size: 1.35rem;
+  color: white;
+}
+
+.blood-edu-stat-pill span {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.blood-edu-section {
+  margin-bottom: 32px;
+}
+
+.blood-edu-section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--lf-navy);
+  margin: 0 0 8px;
+}
+
+.blood-edu-section-desc {
+  color: var(--lf-text-muted);
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+}
+
+/* Type nav pills */
+.blood-edu-type-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.blood-edu-type-btn {
+  border: 2px solid var(--lf-border);
+  background: white;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease, background 0.3s ease;
+  font-family: inherit;
+  color: var(--lf-navy);
+  animation: blood-fade-up 0.45s ease backwards;
+  animation-delay: var(--blood-nav-delay, 0s);
+}
+
+.blood-edu-type-btn:hover {
+  border-color: var(--lf-crimson-light);
+  transform: translateY(-2px);
+  box-shadow: var(--lf-shadow);
+}
+
+.blood-edu-type-btn.active {
+  color: white;
+  border-color: transparent;
+  box-shadow: var(--lf-shadow-lg);
+  animation: blood-pill-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes blood-pill-pop {
+  0% { transform: scale(0.92); }
+  70% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.blood-edu-type-btn.active.type-o { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+.blood-edu-type-btn.active.type-a { background: linear-gradient(135deg, #3498db, #2980b9); }
+.blood-edu-type-btn.active.type-b { background: linear-gradient(135deg, #16a085, #1abc9c); }
+.blood-edu-type-btn.active.type-ab { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+
+/* Detail panel — swap animation */
+.blood-edu-detail {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  background: white;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius);
+  padding: 28px;
+  box-shadow: var(--lf-shadow);
+  margin-bottom: 32px;
+}
+
+.blood-edu-detail-animate {
+  animation: blood-detail-in 0.45s var(--blood-ease);
+}
+
+@keyframes blood-detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.blood-edu-detail-badge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--lf-radius);
+  padding: 32px 24px;
+  color: white;
+  text-align: center;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+.blood-edu-badge-glow {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 60%);
+  animation: blood-badge-glow 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes blood-badge-glow {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+  50% { transform: translate(5%, -5%) scale(1.1); opacity: 0.85; }
+}
+
+.blood-edu-detail-badge .type-label {
+  position: relative;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 8px;
+  animation: blood-type-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s backwards;
+}
+
+@keyframes blood-type-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.blood-edu-detail-badge .rh-label {
+  position: relative;
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-bottom: 16px;
+}
+
+.blood-edu-detail-badge .pop-label {
+  position: relative;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.blood-edu-detail-badge .pop-text {
+  position: relative;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.blood-edu-detail-body h3 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  color: var(--lf-navy);
+}
+
+.blood-edu-detail-body p {
+  color: var(--lf-text-muted);
+  line-height: 1.65;
+  margin: 0 0 20px;
+}
+
+.blood-edu-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.blood-edu-meta-tag {
+  background: var(--lf-bg);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  color: var(--lf-navy-soft);
+  animation: blood-fade-up 0.4s ease backwards;
+}
+
+.blood-edu-meta-tag.special {
+  background: rgba(192, 57, 43, 0.1);
+  color: var(--lf-crimson);
+  font-weight: 600;
+}
+
+.blood-edu-compat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.blood-edu-compat-box {
+  background: var(--lf-bg);
+  border-radius: var(--lf-radius-sm);
+  padding: 16px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.blood-edu-compat-box:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--lf-shadow);
+}
+
+.blood-edu-compat-box h4 {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--lf-navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.blood-edu-compat-box.donate h4 { color: var(--lf-crimson); }
+.blood-edu-compat-box.receive h4 { color: var(--lf-teal); }
+
+.blood-edu-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.blood-edu-type-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  background: white;
+  border: 1px solid var(--lf-border);
+  color: var(--lf-navy);
+  animation: blood-tag-in 0.35s ease backwards;
+  animation-delay: var(--blood-tag-delay, 0s);
+  transition: transform 0.2s ease;
+}
+
+.blood-edu-type-tag:hover {
+  transform: scale(1.08);
+}
+
+@keyframes blood-tag-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.blood-edu-type-tag.highlight {
+  background: var(--lf-crimson);
+  color: white;
+  border-color: var(--lf-crimson);
+}
+
+/* Mini cards */
+.blood-edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.blood-edu-mini-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s var(--blood-ease), transform 0.5s var(--blood-ease);
+}
+
+.blood-edu-reveal.blood-edu-mini-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.blood-edu-mini-inner {
+  background: white;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-sm);
+  padding: 18px;
+  cursor: pointer;
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.blood-edu-mini-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 1;
+}
+
+.blood-edu-mini-card.group-o::before { background: #e74c3c; }
+.blood-edu-mini-card.group-a::before { background: #3498db; }
+.blood-edu-mini-card.group-b::before { background: #16a085; }
+.blood-edu-mini-card.group-ab::before { background: #9b59b6; }
+
+.blood-edu-mini-inner:hover,
+.blood-edu-mini-card.selected .blood-edu-mini-inner {
+  box-shadow: var(--lf-shadow-lg);
+  transform: translateY(-4px);
+  border-color: transparent;
+}
+
+.blood-edu-mini-card.selected .blood-edu-mini-inner {
+  outline: 2px solid var(--lf-crimson-light);
+  outline-offset: 2px;
+}
+
+.blood-edu-mini-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.blood-edu-mini-type {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--lf-navy);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.blood-edu-mini-card.selected .blood-edu-mini-type,
+.blood-edu-mini-inner:hover .blood-edu-mini-type {
+  transform: scale(1.06);
+}
+
+.blood-edu-mini-pct {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--lf-crimson);
+  background: #fee;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.blood-edu-mini-desc {
+  font-size: 0.85rem;
+  color: var(--lf-text-muted);
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.blood-edu-pop-bar {
+  height: 6px;
+  background: var(--lf-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.blood-edu-pop-fill {
+  height: 100%;
+  border-radius: 3px;
+  width: 0;
+}
+
+.blood-edu-reveal.is-visible .blood-edu-pop-fill {
+  animation: blood-bar-grow 0.9s var(--blood-ease) 0.2s forwards;
+}
+
+.blood-edu-pop-fill.is-active {
+  filter: brightness(1.15);
+  box-shadow: 0 0 8px rgba(22, 160, 133, 0.4);
+}
+
+@keyframes blood-bar-grow {
+  from { width: 0; }
+  to { width: var(--blood-pop-target, 50%); }
+}
+
+.blood-edu-pop-fill.group-o { background: #e74c3c; }
+.blood-edu-pop-fill.group-a { background: #3498db; }
+.blood-edu-pop-fill.group-b { background: #16a085; }
+.blood-edu-pop-fill.group-ab { background: #9b59b6; }
+
+/* Matrix */
+.blood-edu-matrix-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius);
+  background: white;
+  box-shadow: var(--lf-shadow);
+}
+
+.blood-edu-matrix {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.blood-edu-matrix th,
+.blood-edu-matrix td {
+  padding: 12px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--lf-border);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.blood-edu-matrix th {
+  background: var(--lf-bg);
+  font-weight: 700;
+  color: var(--lf-navy);
+}
+
+.blood-edu-matrix th.row-header {
+  text-align: left;
+  padding-left: 16px;
+}
+
+.blood-edu-matrix th.col-highlight,
+.blood-edu-matrix tr.row-highlight th.row-header {
+  background: rgba(192, 57, 43, 0.1);
+  color: var(--lf-crimson);
+}
+
+.blood-edu-matrix tr.row-highlight td:first-of-type {
+  background: rgba(192, 57, 43, 0.06);
+}
+
+.blood-edu-matrix td {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.blood-edu-reveal.is-visible .blood-edu-matrix td {
+  animation: blood-cell-in 0.35s ease forwards;
+  animation-delay: var(--blood-cell-delay, 0s);
+}
+
+@keyframes blood-cell-in {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.blood-edu-matrix td.yes {
+  background: rgba(22, 160, 133, 0.12);
+  color: var(--lf-teal);
+  font-weight: 700;
+}
+
+.blood-edu-matrix td.yes.focus {
+  background: rgba(22, 160, 133, 0.22);
+}
+
+.blood-edu-matrix td.yes.pulse {
+  animation: blood-cell-in 0.35s ease forwards, blood-cell-pulse 1.5s ease-in-out 0.5s infinite;
+  animation-delay: var(--blood-cell-delay, 0s), 0.5s;
+}
+
+@keyframes blood-cell-pulse {
+  0%, 100% { box-shadow: inset 0 0 0 0 rgba(22, 160, 133, 0); }
+  50% { box-shadow: inset 0 0 0 2px rgba(22, 160, 133, 0.35); }
+}
+
+.blood-edu-matrix td.no {
+  color: #ccc;
+}
+
+.blood-edu-matrix td.focus.no {
+  background: rgba(192, 57, 43, 0.04);
+}
+
+/* Rh cards */
+.blood-edu-rh-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.blood-edu-rh-card {
+  border-radius: var(--lf-radius);
+  padding: 28px;
+  border: 1px solid var(--lf-border);
+  background: white;
+  box-shadow: var(--lf-shadow);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blood-edu-reveal.is-visible .blood-edu-rh-card {
+  animation: blood-fade-up 0.5s ease forwards;
+}
+
+.blood-edu-reveal.is-visible .blood-edu-rh-card.positive {
+  animation-delay: 0.1s;
+}
+
+.blood-edu-reveal.is-visible .blood-edu-rh-card.negative {
+  animation-delay: 0.22s;
+}
+
+.blood-edu-rh-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--lf-shadow-lg);
+}
+
+.blood-edu-rh-card.positive {
+  border-top: 4px solid var(--lf-teal);
+}
+
+.blood-edu-rh-card.negative {
+  border-top: 4px solid var(--lf-crimson);
+}
+
+.blood-edu-rh-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  display: inline-block;
+  animation: blood-rh-bounce 2s ease-in-out infinite;
+}
+
+.blood-edu-rh-card.negative .blood-edu-rh-icon {
+  animation-delay: 0.5s;
+}
+
+@keyframes blood-rh-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.blood-edu-rh-card h3 {
+  margin: 0 0 10px;
+  color: var(--lf-navy);
+}
+
+.blood-edu-rh-card p {
+  color: var(--lf-text-muted);
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+
+.blood-edu-rh-note {
+  background: var(--lf-bg);
+  border-radius: var(--lf-radius-sm);
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  color: var(--lf-navy-soft);
+}
+
+/* Callouts */
+.blood-edu-callouts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.blood-edu-callout {
+  position: relative;
+  border-radius: var(--lf-radius);
+  padding: 24px 28px 24px 72px;
+  color: white;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blood-edu-reveal.is-visible .blood-edu-callout {
+  animation: blood-fade-up 0.55s ease backwards;
+}
+
+.blood-edu-reveal.is-visible .blood-edu-callout.donor {
+  animation-delay: 0.08s;
+}
+
+.blood-edu-reveal.is-visible .blood-edu-callout.recipient {
+  animation-delay: 0.18s;
+}
+
+.blood-edu-callout::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 60%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.blood-edu-callout:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--lf-shadow-lg);
+}
+
+.blood-edu-callout-icon {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.75rem;
+  animation: blood-callout-float 3s ease-in-out infinite;
+}
+
+.blood-edu-callout.recipient .blood-edu-callout-icon {
+  animation-delay: 0.6s;
+}
+
+@keyframes blood-callout-float {
+  0%, 100% { transform: translateY(-50%); }
+  50% { transform: translateY(calc(-50% - 5px)); }
+}
+
+.blood-edu-callout.donor {
+  background: linear-gradient(135deg, #c0392b 0%, #96281b 100%);
+}
+
+.blood-edu-callout.recipient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.blood-edu-callout h3 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  position: relative;
+}
+
+.blood-edu-callout p {
+  margin: 0;
+  opacity: 0.92;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  position: relative;
+}
+
+/* CTA */
+.blood-edu-cta {
+  margin-top: 32px;
+  text-align: center;
+  padding: 32px;
+  background: white;
+  border-radius: var(--lf-radius);
+  border: 1px solid var(--lf-border);
+  box-shadow: var(--lf-shadow);
+}
+
+.blood-edu-cta p {
+  color: var(--lf-text-muted);
+  margin: 0 0 20px;
+}
+
+.blood-edu-cta-btn {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.blood-edu-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(192, 57, 43, 0.35);
+}
+
+@media (max-width: 900px) {
+  .blood-edu-hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .blood-edu-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .blood-edu-compat-row,
+  .blood-edu-rh-grid,
+  .blood-edu-callouts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .blood-edu-hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .blood-edu-callout {
+    padding-left: 28px;
+    padding-top: 56px;
+  }
+
+  .blood-edu-callout-icon {
+    left: 28px;
+    top: 20px;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blood-edu-reveal,
+  .blood-edu-hero-bg,
+  .blood-edu-hero-title,
+  .blood-edu-hero-sub,
+  .blood-edu-stat-pill,
+  .blood-edu-type-btn,
+  .blood-edu-detail-animate,
+  .blood-edu-badge-glow,
+  .blood-edu-detail-badge .type-label,
+  .blood-edu-type-tag,
+  .blood-edu-mini-card,
+  .blood-edu-pop-fill,
+  .blood-edu-matrix td,
+  .blood-edu-rh-card,
+  .blood-edu-rh-icon,
+  .blood-edu-callout,
+  .blood-edu-callout-icon {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .blood-edu-reveal.blood-edu-mini-card.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .blood-edu-reveal.is-visible .blood-edu-pop-fill {
+    animation: none;
+    width: var(--blood-pop-target, 50%);
+  }
+}

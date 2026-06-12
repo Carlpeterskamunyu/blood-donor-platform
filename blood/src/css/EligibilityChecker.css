@@ -1,0 +1,601 @@
+/* Eligibility Checker — step wizard + animated results */
+
+.lf-eligibility-page {
+  --lf-elig-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lf-eligibility-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.lf-eligibility-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: calc(var(--lf-nav-height, 72px) + 16px);
+}
+
+.lf-elig-aside-card {
+  background: white;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius);
+  box-shadow: var(--lf-shadow);
+  padding: 24px;
+  animation: lf-elig-fade-up 0.55s ease backwards;
+}
+
+.lf-elig-tip-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.lf-elig-tip {
+  background: var(--lf-bg);
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-sm);
+  padding: 12px 10px;
+  text-align: center;
+  animation: lf-elig-fade-up 0.5s ease backwards;
+  animation-delay: var(--lf-elig-tip-delay, 0s);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lf-elig-tip:hover {
+  transform: translateY(-2px);
+  border-color: var(--lf-teal);
+  box-shadow: var(--lf-shadow);
+}
+
+.lf-elig-tip strong {
+  display: block;
+  font-size: 1.05rem;
+  color: var(--lf-crimson);
+  margin-bottom: 2px;
+}
+
+.lf-elig-tip span {
+  font-size: 0.72rem;
+  color: var(--lf-text-muted);
+  line-height: 1.3;
+}
+
+.lf-elig-step-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.lf-elig-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lf-border);
+  transition: transform 0.3s var(--lf-elig-ease), background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lf-elig-dot.is-done {
+  background: var(--lf-teal);
+}
+
+.lf-elig-dot.is-active {
+  background: var(--lf-crimson);
+  transform: scale(1.35);
+  box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.15);
+}
+
+/* Quiz panel */
+.lf-eligibility-quiz {
+  position: relative;
+  background: white;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius);
+  box-shadow: var(--lf-shadow);
+  padding: 28px 32px 32px;
+  animation: lf-elig-fade-up 0.55s ease 0.08s backwards;
+  overflow: hidden;
+}
+
+.lf-elig-progress-wrap {
+  margin-bottom: 28px;
+}
+
+.lf-elig-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--lf-text-muted);
+  margin-bottom: 8px;
+}
+
+.lf-elig-progress-track {
+  height: 8px;
+  background: var(--lf-bg);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lf-elig-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--lf-crimson), var(--lf-crimson-light));
+  border-radius: 999px;
+  transition: width 0.45s var(--lf-elig-ease);
+}
+
+.lf-elig-step-card {
+  min-height: 280px;
+}
+
+.lf-elig-step-next {
+  animation: lf-elig-slide-in-next 0.4s var(--lf-elig-ease);
+}
+
+.lf-elig-step-back {
+  animation: lf-elig-slide-in-back 0.4s var(--lf-elig-ease);
+}
+
+@keyframes lf-elig-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lf-elig-slide-in-next {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lf-elig-slide-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.lf-elig-step-header {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.lf-elig-step-icon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: white;
+  background: var(--lf-gradient);
+  box-shadow: 0 6px 20px rgba(192, 57, 43, 0.25);
+  animation: lf-elig-icon-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s backwards;
+}
+
+@keyframes lf-elig-icon-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.lf-elig-step-header h3 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+  color: var(--lf-navy);
+}
+
+.lf-elig-step-header p {
+  margin: 0;
+  color: var(--lf-text-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.lf-elig-form-item {
+  margin-bottom: 0;
+}
+
+.lf-elig-form-item .ant-form-item-explain-error {
+  margin-top: 12px;
+}
+
+/* Option tiles */
+.lf-elig-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lf-elig-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 18px;
+  background: var(--lf-bg);
+  border: 2px solid var(--lf-border);
+  border-radius: var(--lf-radius-sm);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--lf-navy);
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  animation: lf-elig-fade-up 0.4s ease backwards;
+  animation-delay: var(--lf-elig-opt-delay, 0s);
+}
+
+.lf-elig-option:hover {
+  border-color: rgba(192, 57, 43, 0.35);
+  transform: translateX(4px);
+  box-shadow: var(--lf-shadow);
+}
+
+.lf-elig-option.is-selected {
+  background: rgba(22, 160, 133, 0.08);
+  border-color: var(--lf-teal);
+  box-shadow: 0 4px 16px rgba(22, 160, 133, 0.12);
+}
+
+.lf-elig-option-marker {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--lf-border);
+  background: white;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lf-elig-option.is-selected .lf-elig-option-marker {
+  border-color: var(--lf-teal);
+  background: var(--lf-teal);
+  transform: scale(1.1);
+  box-shadow: inset 0 0 0 3px white;
+}
+
+.lf-elig-option-label {
+  flex: 1;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.lf-elig-option-check {
+  flex-shrink: 0;
+  color: var(--lf-teal);
+  font-size: 1.1rem;
+  animation: lf-elig-check-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes lf-elig-check-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lf-elig-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--lf-border);
+}
+
+.lf-elig-next-btn {
+  min-width: 180px;
+}
+
+/* Loading overlay */
+.lf-elig-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  animation: lf-elig-fade-up 0.3s ease;
+}
+
+.lf-elig-loading-ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 4px solid var(--lf-border);
+  border-top-color: var(--lf-crimson);
+  animation: lf-elig-spin 0.85s linear infinite;
+  margin-bottom: 8px;
+}
+
+@keyframes lf-elig-spin {
+  to { transform: rotate(360deg); }
+}
+
+.lf-elig-loading p {
+  margin: 0;
+  font-weight: 700;
+  color: var(--lf-navy);
+  font-size: 1.05rem;
+}
+
+.lf-elig-loading span {
+  font-size: 0.85rem;
+  color: var(--lf-text-muted);
+}
+
+/* Results */
+.lf-elig-result {
+  background: white;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius);
+  box-shadow: var(--lf-shadow-lg);
+  padding: 40px 36px;
+  animation: lf-elig-fade-up 0.55s ease;
+  overflow: hidden;
+}
+
+.lf-elig-result.is-success {
+  border-top: 4px solid var(--lf-teal);
+}
+
+.lf-elig-result.is-warning {
+  border-top: 4px solid var(--lf-gold);
+}
+
+.lf-elig-result-hero {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 32px;
+}
+
+.lf-elig-result-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  animation: lf-elig-result-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lf-elig-result.is-success .lf-elig-result-icon {
+  background: rgba(22, 160, 133, 0.12);
+  color: var(--lf-teal);
+}
+
+.lf-elig-result.is-warning .lf-elig-result-icon {
+  background: rgba(243, 156, 18, 0.12);
+  color: var(--lf-gold);
+}
+
+@keyframes lf-elig-result-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lf-elig-result-hero h2 {
+  margin: 0 0 10px;
+  font-size: 1.75rem;
+  color: var(--lf-navy);
+}
+
+.lf-elig-result-hero p {
+  margin: 0;
+  color: var(--lf-text-muted);
+  line-height: 1.6;
+}
+
+.lf-elig-result-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  max-width: 720px;
+  margin: 0 auto 28px;
+}
+
+.lf-elig-result-card {
+  background: var(--lf-bg);
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-sm);
+  padding: 24px;
+  animation: lf-elig-fade-up 0.5s ease 0.15s backwards;
+}
+
+.lf-elig-result-card-wide {
+  grid-column: 1 / -1;
+}
+
+.lf-elig-score-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.lf-elig-result-card-title {
+  margin: 0 0 16px;
+  font-weight: 700;
+  color: var(--lf-navy);
+  font-size: 0.95rem;
+}
+
+.lf-elig-result-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lf-elig-result-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--lf-border);
+  line-height: 1.55;
+  color: var(--lf-navy-soft);
+  animation: lf-elig-fade-up 0.45s ease backwards;
+  animation-delay: var(--lf-elig-list-delay, 0s);
+}
+
+.lf-elig-result-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.lf-elig-list-icon {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.lf-elig-list-icon.success {
+  color: var(--lf-teal);
+}
+
+.lf-elig-list-icon.warning {
+  color: var(--lf-gold);
+}
+
+.lf-elig-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .lf-eligibility-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lf-eligibility-aside {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .lf-elig-aside-card {
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .lf-elig-step-dots {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .lf-elig-result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lf-elig-score-card {
+    padding-bottom: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .lf-eligibility-quiz {
+    padding: 20px 18px 24px;
+  }
+
+  .lf-elig-step-card {
+    min-height: 240px;
+  }
+
+  .lf-elig-nav {
+    flex-direction: column-reverse;
+  }
+
+  .lf-elig-nav .ant-btn {
+    width: 100%;
+  }
+
+  .lf-elig-result {
+    padding: 28px 20px;
+  }
+
+  .lf-elig-tip-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lf-elig-aside-card,
+  .lf-elig-tip,
+  .lf-eligibility-quiz,
+  .lf-elig-step-next,
+  .lf-elig-step-back,
+  .lf-elig-step-icon,
+  .lf-elig-option,
+  .lf-elig-option-check,
+  .lf-elig-loading,
+  .lf-elig-loading-ring,
+  .lf-elig-result,
+  .lf-elig-result-icon,
+  .lf-elig-result-card,
+  .lf-elig-result-list li {
+    animation: none;
+    transition: none;
+  }
+
+  .lf-elig-option:hover {
+    transform: none;
+  }
+
+  .lf-elig-progress-fill {
+    transition: none;
+  }
+}

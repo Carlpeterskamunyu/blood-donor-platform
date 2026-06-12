@@ -1,0 +1,343 @@
+/* Myth Busting — animated myth vs fact cards */
+
+.lf-myth-page .lf-myth-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lf-myth-card {
+  position: relative;
+  background: white;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-sm);
+  box-shadow: var(--lf-shadow);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+  animation: lf-myth-enter 0.5s ease backwards;
+  animation-delay: var(--lf-myth-delay, 0s);
+}
+
+.lf-myth-card:hover {
+  box-shadow: var(--lf-shadow-lg);
+}
+
+.lf-myth-card.is-open {
+  border-color: var(--lf-teal);
+  box-shadow: 0 8px 32px rgba(22, 160, 133, 0.15);
+}
+
+.lf-myth-card.is-busted {
+  animation: lf-myth-bust-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes lf-myth-bust-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+
+.lf-myth-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.lf-myth-sparkles i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: lf-sparkle 0.7s ease forwards;
+}
+
+.lf-myth-sparkles i:nth-child(1) {
+  top: 18%;
+  left: 12%;
+  background: var(--lf-teal);
+  animation-delay: 0.05s;
+}
+
+.lf-myth-sparkles i:nth-child(2) {
+  top: 28%;
+  right: 18%;
+  background: var(--lf-crimson-light);
+  animation-delay: 0.15s;
+}
+
+.lf-myth-sparkles i:nth-child(3) {
+  bottom: 22%;
+  left: 42%;
+  background: #f1c40f;
+  animation-delay: 0.1s;
+}
+
+@keyframes lf-sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0) translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.2) translateY(-6px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4) translateY(-18px);
+  }
+}
+
+@keyframes lf-myth-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lf-myth-card-header {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--lf-navy);
+  transition: background 0.2s ease;
+}
+
+.lf-myth-card-header:hover {
+  background: rgba(192, 57, 43, 0.04);
+}
+
+.lf-myth-card.is-open .lf-myth-card-header {
+  background: rgba(22, 160, 133, 0.06);
+}
+
+.lf-myth-card-chevron {
+  display: flex;
+  align-items: center;
+  color: var(--lf-text-muted);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s ease;
+}
+
+.lf-myth-card.is-open .lf-myth-card-chevron {
+  transform: rotate(90deg);
+  color: var(--lf-teal);
+}
+
+.lf-myth-card-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 1rem;
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.lf-myth-card-badge.myth {
+  background: #fee;
+  color: var(--lf-crimson-light);
+}
+
+.lf-myth-card-badge.fact {
+  background: #eefaf6;
+  color: var(--lf-teal);
+  opacity: 0;
+  transform: scale(0.5) rotate(-90deg);
+}
+
+.lf-myth-card-badge.myth.is-hidden {
+  opacity: 0;
+  transform: scale(0.5) rotate(90deg);
+}
+
+.lf-myth-card-badge.fact.is-visible {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.lf-myth-card-title {
+  grid-column: 3;
+  line-height: 1.45;
+  position: relative;
+}
+
+.lf-myth-card-title-text {
+  transition: color 0.35s ease, text-decoration-color 0.45s ease 0.12s;
+  text-decoration: line-through;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+}
+
+.lf-myth-card.is-open .lf-myth-card-title-text {
+  color: var(--lf-text-muted);
+  text-decoration-color: var(--lf-crimson-light);
+}
+
+.lf-myth-verified {
+  grid-column: 4;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #eefaf6;
+  color: var(--lf-teal);
+  white-space: nowrap;
+  transition: background 0.35s ease, color 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lf-myth-card.is-open .lf-myth-verified {
+  background: linear-gradient(135deg, var(--lf-teal), #1abc9c);
+  color: white;
+  transform: scale(1.08);
+  animation: lf-bust-badge 0.5s ease;
+}
+
+@keyframes lf-bust-badge {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+
+/* Smooth height animation */
+.lf-myth-truth-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lf-myth-card.is-open .lf-myth-truth-wrap {
+  grid-template-rows: 1fr;
+}
+
+.lf-myth-truth-inner {
+  overflow: hidden;
+}
+
+.lf-myth-truth {
+  padding: 0 20px 20px 60px;
+  border-top: 1px dashed var(--lf-border);
+  margin-top: 0;
+}
+
+.lf-myth-card.is-open .lf-myth-truth {
+  animation: lf-truth-reveal 0.45s ease 0.1s backwards;
+}
+
+@keyframes lf-truth-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lf-myth-truth-label {
+  color: var(--lf-teal);
+  font-weight: 700;
+  margin: 16px 0 8px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lf-myth-truth-label svg {
+  animation: lf-check-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s backwards;
+}
+
+@keyframes lf-check-pop {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-45deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.lf-myth-truth-text {
+  margin: 0;
+  line-height: 1.65;
+  color: var(--lf-navy-soft);
+}
+
+/* Quick facts stagger animation */
+.lf-fact-grid-animated .lf-fact-tile {
+  animation: lf-myth-enter 0.55s ease backwards;
+  animation-delay: var(--lf-fact-delay, 0s);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.lf-fact-grid-animated .lf-fact-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--lf-shadow-lg);
+  border-color: var(--lf-crimson-light);
+}
+
+.lf-fact-grid-animated .lf-fact-tile strong {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lf-fact-grid-animated .lf-fact-tile:hover strong {
+  transform: scale(1.08);
+}
+
+@media (max-width: 768px) {
+  .lf-myth-card-header {
+    grid-template-columns: auto auto 1fr;
+    gap: 10px;
+  }
+
+  .lf-myth-verified {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: start;
+    margin-left: 40px;
+  }
+
+  .lf-myth-truth {
+    padding-left: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lf-myth-card,
+  .lf-myth-card-chevron,
+  .lf-myth-card-badge,
+  .lf-myth-truth-wrap,
+  .lf-myth-truth,
+  .lf-myth-sparkles,
+  .lf-myth-truth-label svg,
+  .lf-fact-grid-animated .lf-fact-tile {
+    animation: none;
+    transition: none;
+  }
+
+  .lf-myth-card.is-open .lf-myth-card-title-text {
+    text-decoration-color: var(--lf-crimson-light);
+  }
+}

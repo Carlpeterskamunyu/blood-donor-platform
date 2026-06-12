@@ -1,0 +1,89 @@
+.lf-nav {
+  background: var(--lf-navy);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.lf-nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: var(--lf-nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lf-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.lf-nav-brand strong { display: block; font-size: 1.2rem; }
+.lf-nav-brand small { display: block; font-size: 0.7rem; opacity: 0.75; }
+
+.lf-nav-logo {
+  flex-shrink: 0;
+}
+
+.lf-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  justify-content: center;
+}
+
+.lf-nav-links a,
+.lf-nav-dropdown {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.lf-nav-links a:hover,
+.lf-nav-dropdown:hover {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+.lf-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lf-nav-login { color: white !important; }
+
+.lf-nav-logout {
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: white !important;
+  background: transparent !important;
+}
+
+.lf-nav-logout:hover {
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  color: white !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.lf-lang-select { min-width: 120px; }
+
+@media (max-width: 900px) {
+  .lf-nav-links { display: none; }
+  .lf-nav-inner { padding: 0 16px; }
+}

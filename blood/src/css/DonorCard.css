@@ -1,0 +1,108 @@
+/* Donor card — screen preview matches print/export card */
+
+.lf-donor-card-preview {
+  position: relative;
+  background: var(--lf-gradient-purple);
+  color: white;
+  border-radius: 16px;
+  padding: 28px 32px;
+  max-width: 430px;
+  aspect-ratio: 105 / 66;
+  margin: 0 auto;
+  box-shadow: var(--lf-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.lf-donor-card-preview-glow {
+  position: absolute;
+  top: -40%;
+  right: -25%;
+  width: 55%;
+  height: 140%;
+  background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.lf-donor-card-preview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+}
+
+.lf-donor-card-preview-icon {
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.2));
+}
+
+.lf-donor-card-preview h2 {
+  margin: 4px 0 0;
+  font-size: 1.35rem;
+}
+
+.lf-donor-card-id {
+  opacity: 0.85;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.lf-donor-card-preview-type {
+  position: relative;
+  z-index: 1;
+  margin: 8px 0;
+}
+
+.lf-donor-card-blood-type {
+  font-size: 2.75rem;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1;
+}
+
+.lf-donor-card-blood-label {
+  opacity: 0.9;
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+}
+
+.lf-donor-card-preview-details {
+  position: relative;
+  z-index: 1;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.lf-donor-card-preview-details p {
+  margin: 0 0 2px;
+}
+
+.lf-donor-card-preview-footer {
+  position: relative;
+  z-index: 1;
+  opacity: 0.75;
+  font-size: 0.78rem;
+  margin: 8px 0 0;
+}
+
+.lf-donor-card-hint {
+  text-align: center;
+  color: var(--lf-text-muted);
+  font-size: 0.85rem;
+  margin-top: 12px;
+  max-width: 430px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 768px) {
+  .lf-donor-card-preview {
+    max-width: 100%;
+    padding: 22px 24px;
+  }
+}

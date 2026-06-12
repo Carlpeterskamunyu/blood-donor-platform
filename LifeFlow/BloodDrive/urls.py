@@ -1,0 +1,30 @@
+from django.urls import path
+from .views import *
+
+urlpatterns = [
+    path("get-user/", GetCurrentUser.as_view(), name="getuser"),
+    path("get-user/<pk>/", GetUserByPk.as_view(), name="getuserpk"),
+    path("create-user/", CreateUser.as_view(), name="createuser"),
+    path("patch-user/<pk>/", UpdateUserAfterDonation.as_view(), name="updateuser"),
+    path("update-profile/", UpdateUserProfile.as_view(), name="updateprofile"),
+    path("create-center/", CreateBloodCenter.as_view(), name="createcenter"),
+    path("get-centers/", ListBloodCenters.as_view(), name="listcenters"),
+    path("create-appointment/<pk>/", CreateAppointment.as_view(), name="createappointment"),
+    path("delete-appointment/<pk>/", DeleteAppointment.as_view(), name="deleteappointmenet"),
+    path("get-appointments/<pk>/", GetAppointmentsByCenter.as_view(), name="getappointmentsbycenter"),
+    path("get-appointments/", GetAppointmentsByUser.as_view(), name="getappointmentsbyuser"),
+    path("donation-history/", GetDonationHistory.as_view(), name="donationhistory"),
+    path("health-insights/", GetHealthInsights.as_view(), name="healthinsights"),
+    path("get-leaderboard/", GetLeaderboard.as_view(), name="getleaderboard"),
+    path("get-coupons/", GetCoupons.as_view(), name="getcoupons"),
+    path("create-coupon/", CreateCoupon.as_view(), name="createcoupon"),
+    path("get-drives/", ListDonationDrives.as_view(), name="listdrives"),
+    path("signup-drive/<pk>/", SignupDonationDrive.as_view(), name="signupdrives"),
+    path("get-stories/", ListStories.as_view(), name="liststories"),
+    path("get-alerts/", ListEmergencyAlerts.as_view(), name="listalerts"),
+    path("get-donor-pins/", ListDonorPins.as_view(), name="listdonorpins"),
+    path("impact-stats/", GetImpactStats.as_view(), name="impactstats"),
+    path("reminders/", GetReminders.as_view(), name="reminders"),
+    path("contact/", SubmitContactMessage.as_view(), name="contact"),
+    path("ncr/", NcrApi.as_view(), name="ncrapi"),
+]

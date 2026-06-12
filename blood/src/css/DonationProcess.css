@@ -1,0 +1,588 @@
+/* Donation Process — animated journey & scroll reveals */
+
+.lf-process-page {
+  --lf-proc-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scroll reveal wrapper */
+.lf-process-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s var(--lf-proc-ease), transform 0.65s var(--lf-proc-ease);
+}
+
+.lf-process-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Journey rail */
+.lf-process-journey-shell {
+  padding: 28px 24px 32px;
+}
+
+.lf-process-journey {
+  position: relative;
+  margin-top: 8px;
+}
+
+.lf-process-journey-track {
+  position: absolute;
+  top: 26px;
+  left: 8%;
+  right: 8%;
+  height: 4px;
+  background: var(--lf-border);
+  border-radius: 999px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.lf-process-journey-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--lf-crimson), var(--lf-teal));
+  border-radius: 999px;
+  transition: width 0.55s var(--lf-proc-ease);
+}
+
+.lf-process-journey-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.lf-process-journey-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+  animation: lf-proc-fade-up 0.5s ease backwards;
+  animation-delay: var(--lf-journey-delay, 0s);
+  transition: transform 0.25s ease;
+}
+
+.lf-process-journey-step:hover {
+  transform: translateY(-3px);
+}
+
+.lf-process-journey-dot {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  background: white;
+  border: 3px solid var(--lf-border);
+  color: var(--lf-text-muted);
+  transition: border-color 0.35s ease, background 0.35s ease, color 0.35s ease,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+
+.lf-process-journey-step.is-done .lf-process-journey-dot {
+  border-color: var(--lf-teal);
+  background: rgba(22, 160, 133, 0.1);
+  color: var(--lf-teal);
+}
+
+.lf-process-journey-step.is-active .lf-process-journey-dot {
+  border-color: var(--lf-crimson);
+  background: var(--lf-gradient);
+  color: white;
+  transform: scale(1.12);
+  box-shadow: 0 8px 24px rgba(192, 57, 43, 0.35);
+  animation: lf-proc-pulse 2s ease-in-out infinite;
+}
+
+@keyframes lf-proc-pulse {
+  0%, 100% { box-shadow: 0 8px 24px rgba(192, 57, 43, 0.35); }
+  50% { box-shadow: 0 8px 32px rgba(192, 57, 43, 0.5), 0 0 0 6px rgba(192, 57, 43, 0.12); }
+}
+
+.lf-process-journey-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--lf-navy);
+  line-height: 1.25;
+}
+
+.lf-process-journey-time {
+  font-size: 0.72rem;
+  color: var(--lf-teal);
+  font-weight: 600;
+}
+
+.lf-process-journey-step.is-active .lf-process-journey-label {
+  color: var(--lf-crimson);
+}
+
+/* Step cards */
+.lf-process-step-animated {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.55s var(--lf-proc-ease), transform 0.55s var(--lf-proc-ease),
+    border-color 0.3s ease, box-shadow 0.3s ease;
+  transition-delay: var(--lf-process-delay, 0s);
+  cursor: default;
+  outline: none;
+}
+
+.lf-process-step-animated.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lf-process-step-animated.is-active {
+  border-color: var(--lf-teal);
+  box-shadow: 0 12px 36px rgba(22, 160, 133, 0.18);
+  transform: translateY(-4px);
+}
+
+.lf-process-step-animated.is-active.is-visible {
+  transform: translateY(-4px);
+}
+
+.lf-process-step-animated:hover {
+  box-shadow: var(--lf-shadow-lg);
+  transform: translateY(-3px);
+}
+
+.lf-process-step-animated.is-active:hover {
+  transform: translateY(-5px);
+}
+
+.lf-process-step-icon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  background: rgba(192, 57, 43, 0.08);
+  color: var(--lf-crimson);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+}
+
+.lf-process-step-animated.is-active .lf-process-step-icon {
+  background: var(--lf-gradient);
+  color: white;
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.lf-process-step-desc {
+  color: var(--lf-text-muted);
+  margin: 0 0 12px;
+  line-height: 1.55;
+}
+
+.lf-process-detail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lf-process-detail-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 0;
+  color: var(--lf-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition-delay: var(--lf-detail-delay, 0s);
+}
+
+.lf-process-step-animated.is-visible .lf-process-detail-list li {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.lf-process-detail-list li .anticon {
+  color: var(--lf-teal);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+/* Before / after */
+.lf-process-prep-grid {
+  margin-bottom: 36px;
+}
+
+.lf-process-prep-card,
+.lf-process-after-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lf-process-prep-card:hover,
+.lf-process-after-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--lf-shadow-lg);
+}
+
+.lf-process-prep-heading {
+  font-weight: 700;
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+
+.lf-process-prep-heading.do {
+  color: var(--lf-teal);
+}
+
+.lf-process-prep-heading.dont {
+  color: var(--lf-crimson);
+  margin-top: 20px;
+}
+
+.lf-process-prep-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  line-height: 1.65;
+  color: var(--lf-navy-soft);
+}
+
+.lf-process-prep-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 0;
+  opacity: 0;
+  transform: translateX(-12px);
+}
+
+.lf-process-reveal.is-visible .lf-process-prep-list li {
+  animation: lf-proc-slide-in 0.45s ease forwards;
+  animation-delay: var(--lf-prep-delay, 0s);
+}
+
+.lf-process-prep-list.do li .anticon {
+  color: var(--lf-teal);
+  margin-top: 4px;
+}
+
+.lf-process-prep-list.dont li .anticon {
+  color: var(--lf-crimson-light);
+  margin-top: 4px;
+}
+
+@keyframes lf-proc-slide-in {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lf-proc-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Recovery timeline */
+.lf-process-recovery {
+  position: relative;
+  padding-left: 4px;
+}
+
+.lf-process-recovery::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--lf-teal), var(--lf-border));
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.lf-process-reveal.is-visible .lf-process-recovery::before {
+  animation: lf-proc-line-grow 0.8s ease 0.2s forwards;
+}
+
+@keyframes lf-proc-line-grow {
+  to { transform: scaleY(1); }
+}
+
+.lf-process-recovery-item {
+  display: flex;
+  gap: 14px;
+  padding: 10px 0;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.lf-process-reveal.is-visible .lf-process-recovery-item {
+  animation: lf-proc-fade-up 0.45s ease forwards;
+  animation-delay: var(--lf-recovery-delay, 0s);
+}
+
+.lf-process-recovery-dot {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid var(--lf-teal);
+  margin-top: 2px;
+  z-index: 1;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lf-process-recovery-item:hover .lf-process-recovery-dot {
+  transform: scale(1.15);
+  background: var(--lf-teal);
+}
+
+.lf-process-recovery-item strong {
+  display: block;
+  color: var(--lf-navy);
+  margin-bottom: 2px;
+}
+
+.lf-process-recovery-item p {
+  margin: 0;
+  color: var(--lf-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.lf-process-care-box {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--lf-bg);
+  border-radius: 12px;
+  border: 1px solid var(--lf-border);
+}
+
+.lf-process-care-title {
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: var(--lf-navy);
+}
+
+.lf-process-care-list {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.75;
+  font-size: 0.9rem;
+  color: var(--lf-text-muted);
+}
+
+.lf-process-care-list li {
+  opacity: 0;
+}
+
+.lf-process-reveal.is-visible .lf-process-care-list li {
+  animation: lf-proc-fade-up 0.4s ease forwards;
+  animation-delay: var(--lf-care-delay, 0s);
+}
+
+/* Supply chain pipeline */
+.lf-process-supply-card {
+  overflow: hidden;
+}
+
+.lf-process-supply-chain {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.lf-process-supply-node {
+  position: relative;
+  background: var(--lf-bg);
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-sm);
+  padding: 18px 14px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lf-process-reveal.is-visible .lf-process-supply-node {
+  animation: lf-proc-fade-up 0.5s ease forwards;
+  animation-delay: var(--lf-supply-delay, 0s);
+}
+
+.lf-process-supply-node:hover {
+  transform: translateY(-4px);
+  border-color: var(--lf-purple-start);
+  box-shadow: var(--lf-shadow);
+}
+
+.lf-process-supply-num {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--lf-gradient-purple);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.lf-process-supply-node strong {
+  display: block;
+  color: var(--lf-navy);
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.lf-process-supply-node em {
+  display: block;
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--lf-purple-start);
+  margin-bottom: 8px;
+}
+
+.lf-process-supply-node p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--lf-text-muted);
+  line-height: 1.45;
+}
+
+.lf-process-supply-arrow {
+  display: none;
+}
+
+/* CTA */
+.lf-process-cta {
+  animation: lf-proc-fade-up 0.55s ease 0.1s backwards;
+}
+
+.lf-process-reveal.is-visible .lf-process-cta {
+  animation: lf-proc-fade-up 0.55s ease 0.1s backwards;
+}
+
+.lf-process-cta-heart {
+  color: var(--lf-crimson);
+  margin-right: 8px;
+  animation: lf-proc-heartbeat 1.4s ease-in-out infinite;
+}
+
+@keyframes lf-proc-heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.15); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.1); }
+  70% { transform: scale(1); }
+}
+
+.lf-process-cta-btn {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lf-process-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(192, 57, 43, 0.35);
+}
+
+@media (max-width: 900px) {
+  .lf-process-journey-track {
+    display: none;
+  }
+
+  .lf-process-journey-steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .lf-process-supply-chain {
+    grid-template-columns: 1fr;
+  }
+
+  .lf-process-supply-node {
+    text-align: left;
+    padding: 16px 18px 16px 48px;
+  }
+
+  .lf-process-supply-num {
+    position: absolute;
+    left: 14px;
+    top: 16px;
+    margin: 0;
+  }
+
+  .lf-process-supply-arrow {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: -18px;
+    transform: translateX(-50%) rotate(90deg);
+    color: var(--lf-purple-start);
+    font-size: 0.85rem;
+    opacity: 0.6;
+  }
+
+  .lf-process-supply-node:last-child .lf-process-supply-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .lf-process-journey-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lf-process-journey-dot {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lf-process-reveal,
+  .lf-process-step-animated,
+  .lf-process-journey-step,
+  .lf-process-journey-fill,
+  .lf-process-journey-dot,
+  .lf-process-detail-list li,
+  .lf-process-prep-list li,
+  .lf-process-recovery-item,
+  .lf-process-recovery::before,
+  .lf-process-care-list li,
+  .lf-process-supply-node,
+  .lf-process-cta,
+  .lf-process-cta-heart {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .lf-process-recovery::before {
+    transform: scaleY(1);
+  }
+}

@@ -1,0 +1,750 @@
+/* LifeFlow Platform UI — blood management design system */
+
+.lf-main {
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(192, 57, 43, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 100%, rgba(22, 160, 133, 0.05) 0%, transparent 45%),
+    var(--lf-bg);
+}
+
+.lf-loading-page {
+  text-align: center;
+  padding-top: 120px;
+  color: var(--lf-text-muted);
+}
+
+.lf-loading-page p { margin-top: 16px; }
+
+/* ── Hero (platform) ── */
+.lf-hero-platform {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 32px;
+}
+
+.lf-hero-glow {
+  position: absolute;
+  top: -60%;
+  right: -20%;
+  width: 60%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.lf-hero-content { position: relative; z-index: 1; }
+
+.lf-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.lf-hero-icon { filter: drop-shadow(0 2px 8px rgba(0,0,0,0.2)); }
+
+.lf-hero-badge {
+  background: rgba(255,255,255,0.2);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.lf-hero-actions { margin-top: 20px; }
+
+.lf-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.lf-hero-stat {
+  background: rgba(255,255,255,0.14);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+.lf-hero-stat strong {
+  display: block;
+  font-size: 1.35rem;
+  color: white;
+}
+
+.lf-hero-stat span {
+  font-size: 0.78rem;
+  opacity: 0.88;
+}
+
+/* ── Section headers ── */
+.lf-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.lf-section-title {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--lf-navy);
+}
+
+.lf-section-desc {
+  margin: 0;
+  color: var(--lf-text-muted);
+  font-size: 0.95rem;
+  max-width: 560px;
+}
+
+.lf-section { margin-bottom: 36px; }
+
+/* ── Info banner ── */
+.lf-info-banner {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 20px;
+  border-radius: var(--lf-radius-sm);
+  border: 1px solid;
+  border-left-width: 4px;
+  margin-bottom: 24px;
+}
+
+.lf-info-banner strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--lf-navy);
+}
+
+.lf-info-banner p {
+  margin: 0;
+  color: var(--lf-navy-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.lf-info-banner-body {
+  margin: 4px 0 0;
+  color: var(--lf-navy-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.lf-info-banner-icon { font-size: 1.25rem; flex-shrink: 0; }
+
+/* ── Cards ── */
+.lf-card-accent {
+  border-top: 4px solid var(--lf-crimson);
+}
+
+.lf-card-accent.teal { border-top-color: var(--lf-teal); }
+.lf-card-accent.gold { border-top-color: var(--lf-gold); }
+.lf-card-accent.purple { border-top-color: var(--lf-purple-start); }
+
+.lf-card-hover {
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.lf-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--lf-shadow-lg);
+}
+
+.lf-form-card {
+  background: white;
+  border-radius: var(--lf-radius);
+  border: 1px solid var(--lf-border);
+  box-shadow: var(--lf-shadow);
+  padding: 32px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ── Quick actions (dashboard) ── */
+.lf-action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.lf-action-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 16px;
+  background: white;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-sm);
+  text-decoration: none;
+  color: var(--lf-navy);
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.lf-action-tile:hover {
+  border-color: var(--lf-crimson-light);
+  box-shadow: var(--lf-shadow);
+  transform: translateY(-2px);
+  color: var(--lf-crimson);
+}
+
+.lf-action-tile-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(192,57,43,0.1), rgba(192,57,43,0.05));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  color: var(--lf-crimson);
+}
+
+.lf-action-tile span {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.lf-action-tile.primary .lf-action-tile-icon {
+  background: var(--lf-gradient);
+  color: white;
+}
+
+/* ── Alert list items ── */
+.lf-alert-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--lf-border);
+}
+
+.lf-alert-row:last-child { border-bottom: none; }
+
+.lf-alert-row-info { flex: 1; min-width: 0; }
+
+.lf-alert-row-info strong {
+  display: block;
+  color: var(--lf-navy);
+  margin-bottom: 2px;
+}
+
+.lf-alert-row-info span {
+  font-size: 0.85rem;
+  color: var(--lf-text-muted);
+}
+
+.lf-type-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  background: #fee;
+  color: var(--lf-crimson);
+  border: 1px solid #fcc;
+}
+
+.lf-urgency-critical {
+  background: var(--lf-crimson);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.lf-urgency-high {
+  background: var(--lf-gold);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ── Myth cards ── */
+.lf-myth-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.lf-myth-grid .ant-collapse-item {
+  background: white;
+  border: 1px solid var(--lf-border) !important;
+  border-radius: var(--lf-radius-sm) !important;
+  overflow: hidden;
+  box-shadow: var(--lf-shadow);
+  margin-bottom: 12px;
+}
+
+.lf-myth-item {
+  background: white;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-sm);
+  overflow: hidden;
+  box-shadow: var(--lf-shadow);
+}
+
+.lf-myth-item .ant-collapse-header {
+  font-weight: 600 !important;
+  color: var(--lf-navy) !important;
+  padding: 16px 20px !important;
+}
+
+.lf-myth-truth {
+  padding: 0 20px 20px;
+}
+
+.lf-myth-truth-label {
+  color: var(--lf-teal);
+  font-weight: 700;
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+}
+
+.lf-myth-truth p {
+  margin: 0;
+  line-height: 1.65;
+  color: var(--lf-navy-soft);
+}
+
+.lf-fact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+}
+
+.lf-fact-tile {
+  background: white;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-sm);
+  padding: 20px;
+  text-align: center;
+  box-shadow: var(--lf-shadow);
+}
+
+.lf-fact-tile strong {
+  display: block;
+  font-size: 1.75rem;
+  color: var(--lf-crimson);
+  margin-bottom: 6px;
+}
+
+.lf-fact-tile span {
+  font-size: 0.85rem;
+  color: var(--lf-text-muted);
+}
+
+/* ── Process steps ── */
+.lf-process-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.lf-process-step {
+  background: white;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius);
+  padding: 24px;
+  position: relative;
+  box-shadow: var(--lf-shadow);
+}
+
+.lf-process-step-num {
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  width: 28px;
+  height: 28px;
+  background: var(--lf-gradient);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.lf-process-step h3 {
+  margin: 8px 0 6px;
+  color: var(--lf-navy);
+}
+
+.lf-process-step .duration {
+  display: inline-block;
+  background: var(--lf-bg);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--lf-teal);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.lf-process-step ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--lf-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* ── Drive cards ── */
+.lf-drive-card {
+  background: white;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius);
+  padding: 24px;
+  box-shadow: var(--lf-shadow);
+  border-left: 4px solid var(--lf-crimson);
+}
+
+.lf-drive-org {
+  color: var(--lf-crimson);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+/* ── Story cards ── */
+.lf-story-card {
+  background: white;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius);
+  padding: 24px;
+  box-shadow: var(--lf-shadow);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.lf-story-card h3 {
+  margin: 12px 0 8px;
+  color: var(--lf-navy);
+}
+
+.lf-story-meta {
+  font-size: 0.85rem;
+  color: var(--lf-text-muted);
+  margin-bottom: 12px;
+}
+
+.lf-story-body {
+  flex: 1;
+  line-height: 1.65;
+  color: var(--lf-navy-soft);
+  font-size: 0.95rem;
+}
+
+.lf-role-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.lf-role-tag.donor { background: #eef4ff; color: #2980b9; }
+.lf-role-tag.recipient { background: #f3eeff; color: #8e44ad; }
+
+/* ── Login prompt ── */
+.lf-login-prompt {
+  max-width: 440px;
+  margin: 60px auto;
+  text-align: center;
+  background: white;
+  padding: 48px 32px;
+  border-radius: var(--lf-radius);
+  box-shadow: var(--lf-shadow-lg);
+  border: 1px solid var(--lf-border);
+}
+
+.lf-login-prompt-icon { font-size: 2.5rem; margin-bottom: 16px; }
+
+.lf-login-prompt h2 { margin: 0 0 10px; color: var(--lf-navy); }
+
+.lf-login-prompt p {
+  color: var(--lf-text-muted);
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+
+.lf-login-prompt-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── Profile platform ── */
+.lf-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.lf-profile-stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--lf-border);
+  font-size: 0.95rem;
+}
+
+.lf-profile-stat-row:last-child { border-bottom: none; }
+
+.lf-profile-stat-row span { color: var(--lf-text-muted); }
+.lf-profile-stat-row strong { color: var(--lf-navy); }
+
+/* ── Table wrap ── */
+.lf-table-wrap {
+  background: white;
+  border-radius: var(--lf-radius);
+  border: 1px solid var(--lf-border);
+  box-shadow: var(--lf-shadow);
+  overflow: hidden;
+  padding: 8px;
+}
+
+.lf-table-wrap .ant-table { background: transparent; }
+
+/* ── CTA strip ── */
+.lf-cta-strip {
+  text-align: center;
+  padding: 36px 28px;
+  background: white;
+  border-radius: var(--lf-radius);
+  border: 1px solid var(--lf-border);
+  box-shadow: var(--lf-shadow);
+  margin-top: 32px;
+}
+
+.lf-cta-strip p {
+  color: var(--lf-text-muted);
+  margin: 0 0 20px;
+}
+
+/* ── Ant Design overrides inside LifeFlow pages ── */
+.lf-page .ant-collapse {
+  background: transparent;
+  border: none;
+}
+
+.lf-page .ant-collapse-item {
+  border: none !important;
+  margin-bottom: 12px;
+}
+
+.lf-page .ant-collapse-content {
+  border-top: none !important;
+  background: transparent !important;
+}
+
+.lf-page .ant-steps-item-title { font-weight: 600 !important; }
+
+.lf-page .ant-select-selector,
+.lf-page .ant-input,
+.lf-page .ant-input-affix-wrapper,
+.lf-page .ant-picker {
+  border-radius: var(--lf-radius-sm) !important;
+}
+
+.lf-page .ant-btn-lg {
+  border-radius: var(--lf-radius-sm) !important;
+  font-weight: 600;
+}
+
+.lf-page .ant-tag { border-radius: 6px; }
+
+.lf-page .ant-alert { border-radius: var(--lf-radius-sm); }
+
+.lf-platform-shell {
+  background: white;
+  border-radius: var(--lf-radius);
+  border: 1px solid var(--lf-border);
+  box-shadow: var(--lf-shadow);
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+/* ── Bank cards ── */
+.lf-bank-card {
+  background: white;
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius);
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--lf-shadow);
+  border-left: 4px solid var(--lf-teal);
+}
+
+/* ── Milestones ── */
+.lf-milestone-card { min-height: 240px; }
+
+.lf-certificate {
+  text-align: center;
+  padding: 32px;
+  border: 2px solid var(--lf-gold);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fffdf5 0%, white 100%);
+}
+
+.lf-certificate-label {
+  color: var(--lf-text-muted);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ── Health charts ── */
+.lf-chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  height: 180px;
+  padding: 0 8px;
+}
+
+.lf-chart-bar-col { flex: 1; text-align: center; }
+
+.lf-chart-bar {
+  background: var(--lf-gradient);
+  border-radius: 8px 8px 0 0;
+  min-height: 20px;
+  transition: height 0.4s ease;
+}
+
+.lf-chart-bar-label {
+  font-size: 0.75rem;
+  margin-top: 8px;
+  color: var(--lf-text-muted);
+}
+
+.lf-chart-bar-value { font-weight: 700; color: var(--lf-navy); }
+
+.lf-reading-card {
+  padding: 16px;
+  background: var(--lf-bg);
+  border-radius: 12px;
+  border: 1px solid var(--lf-border);
+}
+
+.lf-reading-date {
+  color: var(--lf-text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+.lf-reading-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--lf-navy);
+}
+
+/* ── About / Contact ── */
+.lf-value-card .lf-value-icon {
+  font-size: 28px;
+  color: var(--lf-crimson);
+}
+
+.lf-value-card.gold .lf-value-icon { color: var(--lf-gold); }
+.lf-value-card.teal .lf-value-icon { color: var(--lf-teal); }
+
+.lf-team-member {
+  padding: 20px;
+  background: var(--lf-bg);
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid var(--lf-border);
+}
+
+.lf-team-member strong { color: var(--lf-navy); }
+
+.lf-team-member p {
+  margin: 4px 0 0;
+  color: var(--lf-text-muted);
+  font-size: 0.85rem;
+}
+
+.lf-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--lf-border);
+  color: var(--lf-navy-soft);
+}
+
+.lf-contact-item:last-of-type { border-bottom: none; }
+
+.lf-contact-item .anticon {
+  color: var(--lf-crimson);
+  font-size: 1.1rem;
+}
+
+/* ── Store coupons ── */
+.lf-coupon-carousel .slick-slide { padding: 0 8px; }
+
+.lf-coupon-slide {
+  height: 180px;
+  border-radius: var(--lf-radius);
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  box-shadow: var(--lf-shadow-lg);
+}
+
+.lf-coupon-slide h3 {
+  margin: 8px 0;
+  font-size: 1.75rem;
+  color: white;
+}
+
+.lf-coupon-slide p { margin: 0; opacity: 0.9; }
+
+.lf-coupon-brand {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.85;
+  margin: 0;
+}
+
+.lf-coupon-slide-alt {
+  background: var(--lf-gradient-purple);
+}
+
+@media (max-width: 768px) {
+  .lf-hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .lf-action-grid { grid-template-columns: repeat(2, 1fr); }
+}

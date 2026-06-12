@@ -1,0 +1,14 @@
+.history-container {
+  padding: 20px 0;
+}
+
+.stats-row {
+  margin-bottom: 30px;
+}
+
+.timeline-item {
+  padding: 15px;
+  background: #f9f9f9;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
